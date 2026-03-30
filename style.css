@@ -1,0 +1,211 @@
+:root {
+    --bg-color: #0a0a0b;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-main: #f0f0f0;
+    --text-dim: #a0a0a0;
+    --accent: #ffffff;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* 柔和的背景发光效果 */
+.bg-glow {
+    position: fixed;
+    top: -10%;
+    right: -10%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    z-index: -1;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 10%;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 2px; }
+.logo span { color: var(--accent); }
+.nav-links a { color: var(--text-dim); text-decoration: none; margin-left: 2rem; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+main { padding: 0 10% 100px 10%; }
+
+#hero { padding: 100px 0; text-align: center; }
+#hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+#hero span { color: var(--text-dim); font-style: italic; }
+
+.section-title { margin: 4rem 0 2rem 0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 4px; border-left: 3px solid var(--accent); padding-left: 1rem; }
+
+/* 玻璃卡片样式 */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+    transition: transform 0.4s ease;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.photo-card { position: relative; height: 400px; cursor: pointer; }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card:hover { transform: translateY(-10px); }
+
+.overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem; background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    opacity: 0; transition: 0.3s;
+}
+.photo-card:hover .overlay { opacity: 1; }
+
+.video-container { aspect-ratio: 16/9; width: 100%; }
+.video-container iframe { width: 100%; height: 100%; }
+
+/* 悬浮播放器 */
+.music-player {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    width: 90%; max-width: 600px;
+    background: rgba(20, 20, 22, 0.8);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 100px;
+    padding: 0.8rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 1000;
+}
+
+.song-info { display: flex; align-items: center; gap: 1rem; }
+.album-art { width: 40px; height: 40px; border-radius: 50%; background: #333; animation: rotate 5s linear infinite; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.song-title { font-size: 0.9rem; font-weight: bold; }
+.artist { font-size: 0.7rem; color: var(--text-dim); }
+
+.player-controls { display: flex; gap: 1.5rem; cursor: pointer; }
+.play-btn { transform: scale(1.2); }
+
+/* 发布框样式 */
+.glass-post-box {
+    padding: 1.5rem;
+    margin-bottom: 3rem;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#post-input {
+    width: 100%;
+    height: 100px;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.1rem;
+    resize: none;
+    outline: none;
+    padding: 10px;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 1rem;
+}
+
+#char-count { color: var(--text-dim); font-size: 0.8rem; }
+
+#submit-post {
+    background: var(--accent); /* 纯白按钮 */
+    color: var(--bg-color);   /* 黑色文字 */
+    border: none;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#submit-post:hover { opacity: 0.8; transform: scale(1.05); }
+
+/* 动态列表样式 */
+.post-item {
+    background: var(--card-bg);
+    border-left: 2px solid var(--accent);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0 16px 16px 0;
+    animation: fadeIn 0.5s ease;
+}
+
+.post-time {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 0.8rem;
+    display: block;
+}
+
+.post-content { font-size: 1rem; line-height: 1.5; white-space: pre-wrap; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* 发布按钮的基础样式 */
+#submit-post {
+    background-color: #ffffff !important; /* 强制白色 */
+    color: #000000 !important;           /* 强制黑色文字 */
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    display: inline-block; /* 确保显示 */
+    visibility: visible;
+}
+
+#submit-post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+    background-color: #f0f0f0;
+}
+
+#submit-post:active {
+    transform: translateY(0);
+}
+
+/* 确保父容器让按钮靠右显示 */
+.post-actions {
+    display: flex;
+    justify-content: space-between; /* 统计在左，按钮在右 */
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
